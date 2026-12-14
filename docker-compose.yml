@@ -1,0 +1,17 @@
+services:
+  expiry-service:
+    build:
+      context: .
+      dockerfile: expiry_service/Dockerfile
+    ports: ["5001:5001"]
+  monolith:
+    build: .
+    ports: ["5000:5000"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-me}
+      DATABASE: /data/pharmacy.db
+      EXPIRY_SERVICE_URL: http://expiry-service:5001
+    volumes: ["pharmacy-data:/data"]
+    depends_on: [expiry-service]
+volumes:
+  pharmacy-data:

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<form method="get"><input name="q" value="{{ q }}" placeholder="Dori nomi bo'yicha qidirish"><button>Qidirish</button></form>
+<table><tr><th>ID</th><th>Nomi</th><th>Kategoriya</th><th>Narx</th><th>Qoldiq</th><th>Muddati</th><th>Holat</th><th></th></tr>
+{% for m in medicines %}<tr><td>{{ m.id }}</td><td>{{ m.name }}</td><td>{{ m.category }}</td><td>{{ m.price }}</td>
+<td>{{ m.quantity }}</td><td>{{ m.expiry_date }}</td><td class="{{ m.status }}">{{ m.status }} ({{ m.days_left }} kun)</td>
+<td><a href="/medicines/{{ m.id }}/edit">Tahrir</a>
+<form method="post" action="/medicines/{{ m.id }}/delete" style="display:inline"><button>O'chirish</button></form></td></tr>
+{% else %}<tr><td colspan="8">Dorilar yo'q</td></tr>{% endfor %}</table>{% endblock %}

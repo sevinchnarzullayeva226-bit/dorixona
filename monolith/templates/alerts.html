@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h3>Yaroqlilik muddati bo'yicha ogohlantirishlar</h3>
+<p>Hisoblash rejimi: <b>{{ mode }}</b></p>
+<table><tr><th>Dori</th><th>Muddati</th><th>Qolgan kun</th><th>Holat</th></tr>
+{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.expiry_date }}</td><td>{{ i.days_left }}</td><td class="{{ i.status }}">{{ i.status }}</td></tr>
+{% else %}<tr><td colspan="4">Ogohlantirishlar yo'q</td></tr>{% endfor %}</table>{% endblock %}

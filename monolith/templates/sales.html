@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h3>Sotuv</h3>
+<form method="post"><select name="medicine_id">{% for m in meds %}<option value="{{ m.id }}">{{ m.name }} (qoldiq: {{ m.quantity }})</option>{% endfor %}</select>
+<input name="amount" type="number" min="1" value="1"><button>Sotish</button></form>
+<h3>Sotuvlar tarixi</h3><table><tr><th>ID</th><th>Dori</th><th>Miqdor</th><th>Summa</th><th>Sana</th></tr>
+{% for s in history %}<tr><td>{{ s.id }}</td><td>{{ s.name }}</td><td>{{ s.amount }}</td><td>{{ s.total }}</td><td>{{ s.sold_at }}</td></tr>{% endfor %}</table>{% endblock %}

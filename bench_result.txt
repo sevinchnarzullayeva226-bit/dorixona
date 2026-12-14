@@ -1,0 +1,4 @@
+50 ta dori, /alerts sahifasiga 100 ta so'rov
+variant;o'rtacha_ms;median_ms;maks_ms;xotira_MB
+monolit;2.5;2.3;7.8;40.9
+mikroservis;4.5;4.6;15.1;73.4

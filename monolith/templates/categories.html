@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h3>Kategoriyalar</h3>
+<form method="post"><input name="name" placeholder="Yangi kategoriya"><button>Qo'shish</button></form>
+<table><tr><th>ID</th><th>Nomi</th><th></th></tr>{% for c in cats %}<tr><td>{{ c.id }}</td><td>{{ c.name }}</td>
+<td><form method="post" action="/categories/{{ c.id }}/delete"><button>O'chirish</button></form></td></tr>{% endfor %}</table>{% endblock %}
